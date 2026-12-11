@@ -168,3 +168,8 @@ a.proj-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(7,
   [dir="ltr"] .route::before { right: auto; left: 33px; border-right: none; border-left: 3px dashed #7FAFA8; }
   [dir="ltr"] .stop:not(:last-child)::after { right: auto; left: 34px; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid #0E5A66; }
 }
+/* English labels are longer: tighten the desktop menu so it stays on one line */
+@media (min-width: 901px) {
+  [dir="ltr"] .nav-links { gap: 4px; }
+  [dir="ltr"] .nav-link, [dir="ltr"] .dd-toggle { padding-left: 10px; padding-right: 10px; }
+}

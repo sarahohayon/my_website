@@ -4,7 +4,7 @@ const { active = 'home', lang = 'he' } = Astro.props;
 const en = lang === 'en';
 const pre = en ? '/en' : '';
 const t = en
-  ? { brand: 'Dr. Sarah Ohayon', brandSub: 'Ecologist · Environmental & conservation consulting', about: 'About', research: 'Research', conservation: 'Conservation', services: 'Ecological consulting', cta: 'Book an intro call', nav: 'Main navigation', switchLabel: 'עברית', switchTitle: 'לאתר בעברית', switchLang: 'he' }
+  ? { brand: 'Dr. Sarah Ohayon', brandSub: 'Ecologist · Environmental & conservation consulting', about: 'About', research: 'Research', conservation: 'Conservation', services: 'Ecological consulting', cta: 'Book an introductory call', nav: 'Main navigation', switchLabel: 'עברית', switchTitle: 'לאתר בעברית', switchLang: 'he' }
   : { brand: 'ד״ר שרה אוחיון', brandSub: 'אקולוגית · ייעוץ וליווי בתחומי סביבה ושמירת טבע', about: 'עליי', research: 'מחקר מדעי', conservation: 'שמירת טבע', services: 'ייעוץ וליווי אקולוגי', cta: 'לשיחת היכרות', nav: 'ניווט ראשי', switchLabel: 'EN', switchTitle: 'English version', switchLang: 'en' };
 const research = en ? [
   { href: '/en/research/herring/', label: 'Ecological memory in fish', sub: 'Postdoc · University of Victoria' },
@@ -23,7 +23,7 @@ const conservation = en ? [
   { href: '/en/conservation/bat-galim-mpa/', label: 'A marine reserve for Bat Galim', sub: 'A rare reef in the heart of Haifa' },
   { href: '/en/conservation/sea-guard/', label: 'Sea Guard', sub: 'Divers for the Mediterranean' },
   { href: '/en/conservation/marine-communities/', label: 'Local marine communities', sub: 'Advancing marine protected areas' },
-  { href: '/en/conservation/vernal-pools/', label: 'Saving vernal pools', sub: 'Wetland habitats that are disappearing' },
+  { href: '/en/conservation/vernal-pools/', label: 'Saving vernal pools', sub: 'Protecting threatened seasonal wetlands' },
 ] : [
   { href: '/conservation/bat-galim-mpa/', label: 'קידום שמורת טבע ימית בבת-גלים', sub: 'שונית נדירה בלב העיר חיפה' },
   { href: '/conservation/sea-guard/', label: 'משמר הים', sub: 'צוללים למען הים התיכון' },
