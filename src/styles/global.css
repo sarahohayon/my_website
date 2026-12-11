@@ -156,7 +156,13 @@ a.proj-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(7,
 }
 
 /* language switch */
-.lang-switch { color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 7px 13px; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 999px; line-height: 1; }
+.lang-switch { color: #fff; text-decoration: none; font-size: 17px; font-weight: 700; padding: 10.5px 20.5px; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 999px; }
+/* same size as the CTA, and balanced spacing around both buttons */
+.nav-cta, .lang-switch { margin-inline-start: 14px; }
+@media (max-width: 600px) {
+  .lang-switch { font-size: 15px; padding: 7.5px 14.5px; }
+  .nav-cta, .lang-switch { margin-inline-start: 6px; }
+}
 .lang-switch:hover { border-color: var(--accent); color: var(--accent); }
 
 /* English (LTR) mirrors of the RTL-specific rules */
@@ -171,5 +177,9 @@ a.proj-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(7,
 /* English labels are longer: tighten the desktop menu so it stays on one line */
 @media (min-width: 901px) {
   [dir="ltr"] .nav-links { gap: 4px; }
-  [dir="ltr"] .nav-link, [dir="ltr"] .dd-toggle { padding-left: 10px; padding-right: 10px; }
+  [dir="ltr"] .nav-link, [dir="ltr"] .dd-toggle { padding-left: 9px; padding-right: 9px; }
+  [dir="ltr"] .nav-cta, [dir="ltr"] .lang-switch { margin-inline-start: 9px; }
+  [dir="ltr"] .nav-link, [dir="ltr"] .dd-toggle { font-size: 16px; }
+  [dir="ltr"] .nav-cta { font-size: 16px; padding: 11px 20px; }
+  [dir="ltr"] .lang-switch { font-size: 16px; padding: 9.5px 18.5px; }
 }
