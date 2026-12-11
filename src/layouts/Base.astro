@@ -8,11 +8,17 @@ interface Props {
   description: string;
   active?: 'home' | 'about' | 'research' | 'conservation' | 'services';
   image?: string;
+  lang?: 'he' | 'en';
 }
-const { title, description, active = 'home', image } = Astro.props;
+const { title, description, active = 'home', image, lang = 'he' } = Astro.props;
+const dir = lang === 'en' ? 'ltr' : 'rtl';
+const path = Astro.url.pathname;
+const hePath = lang === 'en' ? (path.replace(/^\/en(\/|$)/, '/') || '/') : path;
+const enPath = lang === 'en' ? path : '/en' + path;
+const siteBase = Astro.site ?? Astro.url;
 ---
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,7 +27,9 @@ const { title, description, active = 'home', image } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="he_IL" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'he_IL'} />
+    <link rel="alternate" hreflang="he" href={new URL(hePath, siteBase).href} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, siteBase).href} />
     {image && <meta property="og:image" content={new URL(image, Astro.site ?? Astro.url).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,13 +37,13 @@ const { title, description, active = 'home', image } = Astro.props;
     <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <a class="skip-link" href="#main">דילוג לתוכן</a>
-    <div class="page" dir="rtl">
-      <Header active={active} />
+    <a class="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : 'דילוג לתוכן'}</a>
+    <div class="page" dir={dir}>
+      <Header active={active} lang={lang} />
       <main id="main">
         <slot />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </div>
     <script>
       // Simple image carousels (conservation page)
@@ -63,19 +71,20 @@ const { title, description, active = 'home', image } = Astro.props;
         root.querySelector('[data-c-prev]')?.addEventListener('click', () => show(i - 1));
         root.querySelector('[data-c-next]')?.addEventListener('click', () => show(i + 1));
         dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.cDot))));
-        // swipe (RTL: swipe left = previous, swipe right = next)
+        // swipe (RTL: swipe left = previous, swipe right = next; mirrored in LTR)
+        const rtl = document.documentElement.dir !== 'ltr';
         const stage = root.querySelector<HTMLElement>('.carousel-stage') || img?.parentElement;
         let x0: number | null = null;
         stage?.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
         stage?.addEventListener('touchend', (e) => {
           if (x0 === null) return;
           const dx = e.changedTouches[0].clientX - x0; x0 = null;
-          if (Math.abs(dx) > 40) show(dx > 0 ? i + 1 : i - 1);
+          if (Math.abs(dx) > 40) show((dx > 0) === rtl ? i + 1 : i - 1);
         });
         root.tabIndex = root.tabIndex >= 0 ? root.tabIndex : 0;
         root.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowLeft') show(i + 1);
-          if (e.key === 'ArrowRight') show(i - 1);
+          if (e.key === 'ArrowLeft') show(rtl ? i + 1 : i - 1);
+          if (e.key === 'ArrowRight') show(rtl ? i - 1 : i + 1);
         });
         // preload the rest
         items.slice(1).forEach((it) => { const p = new Image(); p.src = it.src; });
