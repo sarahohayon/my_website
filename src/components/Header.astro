@@ -1,35 +1,52 @@
 ---
-interface Props { active?: 'home' | 'about' | 'research' | 'conservation' | 'services' }
-const { active = 'home' } = Astro.props;
-const research = [
+interface Props { active?: 'home' | 'about' | 'research' | 'conservation' | 'services'; lang?: 'he' | 'en' }
+const { active = 'home', lang = 'he' } = Astro.props;
+const en = lang === 'en';
+const pre = en ? '/en' : '';
+const t = en
+  ? { brand: 'Dr. Sarah Ohayon', brandSub: 'Ecologist · Environmental & conservation consulting', about: 'About', research: 'Research', conservation: 'Conservation', services: 'Ecological consulting', cta: 'Book an intro call', nav: 'Main navigation', switchLabel: 'עברית', switchTitle: 'לאתר בעברית', switchLang: 'he' }
+  : { brand: 'ד״ר שרה אוחיון', brandSub: 'אקולוגית · ייעוץ וליווי בתחומי סביבה ושמירת טבע', about: 'עליי', research: 'מחקר מדעי', conservation: 'שמירת טבע', services: 'ייעוץ וליווי אקולוגי', cta: 'לשיחת היכרות', nav: 'ניווט ראשי', switchLabel: 'EN', switchTitle: 'English version', switchLang: 'en' };
+const research = en ? [
+  { href: '/en/research/herring/', label: 'Ecological memory in fish', sub: 'Postdoc · University of Victoria' },
+  { href: '/en/research/bat-galim/', label: 'Marine forests and sea turtles', sub: 'Postdoc · Israel Oceanographic and Limnological Research' },
+  { href: '/en/research/invasive/', label: 'Invasive species', sub: 'Mediterranean and South Africa' },
+  { href: '/en/research/phd/', label: 'Between protection and fishing', sub: 'PhD · Marine protected areas' },
+  { href: '/en/research/msc/', label: "Nitrogen fixation along Israel's coast", sub: 'MSc · Bar-Ilan University' },
+] : [
   { href: '/research/herring/', label: 'זיכרון אקולוגי בדגים', sub: 'פוסט-דוקטורט · אוניברסיטת ויקטוריה' },
   { href: '/research/bat-galim/', label: 'יערות ימיים וצבי ים', sub: 'פוסט-דוקטורט · חקר ימים ואגמים' },
   { href: '/research/invasive/', label: 'מינים פולשים', sub: 'ים התיכון ודרום אפריקה' },
   { href: '/research/phd/', label: 'בין הגנה לדיג', sub: 'דוקטורט · שמורות טבע ימיות' },
   { href: '/research/msc/', label: 'קיבוע חנקן לאורך חופי ישראל', sub: 'מאסטר · אוניברסיטת בר-אילן' },
 ];
-const conservation = [
+const conservation = en ? [
+  { href: '/en/conservation/bat-galim-mpa/', label: 'A marine reserve for Bat Galim', sub: 'A rare reef in the heart of Haifa' },
+  { href: '/en/conservation/sea-guard/', label: 'Sea Guard', sub: 'Divers for the Mediterranean' },
+  { href: '/en/conservation/marine-communities/', label: 'Local marine communities', sub: 'Advancing marine protected areas' },
+  { href: '/en/conservation/vernal-pools/', label: 'Saving vernal pools', sub: 'Wetland habitats that are disappearing' },
+] : [
   { href: '/conservation/bat-galim-mpa/', label: 'קידום שמורת טבע ימית בבת-גלים', sub: 'שונית נדירה בלב העיר חיפה' },
   { href: '/conservation/sea-guard/', label: 'משמר הים', sub: 'צוללים למען הים התיכון' },
   { href: '/conservation/marine-communities/', label: 'קהילות ימיות מקומיות', sub: 'מקדמות שמורות טבע ימיות' },
   { href: '/conservation/vernal-pools/', label: 'שימור בריכות חורף', sub: 'בתי גידול לחים שהולכים ונעלמים' },
 ];
 const path = Astro.url.pathname;
+const otherPath = en ? (path.replace(/^\/en(\/|$)/, '/') || '/') : '/en' + path;
 const isCur = (r: { href: string | null; exact?: boolean }) => !!r.href && (r.exact ? path === r.href || path === r.href.slice(0, -1) : path.startsWith(r.href));
 const menus = [
-  { key: 'research', label: 'מחקר מדעי', items: research },
-  { key: 'conservation', label: 'שמירת טבע', items: conservation },
+  { key: 'research', label: t.research, items: research },
+  { key: 'conservation', label: t.conservation, items: conservation },
 ];
-const contactHref = active === 'services' ? '#contact' : '/#contact';
+const contactHref = active === 'services' ? '#contact' : `${pre}/#contact`;
 ---
 <header class="site-header">
-  <nav aria-label="ניווט ראשי">
-    <a href="/" class="brand">
-      <span class="brand-name">ד״ר שרה אוחיון</span>
-      <span class="brand-sub">אקולוגית · ייעוץ וליווי בתחומי סביבה ושמירת טבע</span>
+  <nav aria-label={t.nav}>
+    <a href={`${pre}/`} class="brand">
+      <span class="brand-name">{t.brand}</span>
+      <span class="brand-sub">{t.brandSub}</span>
     </a>
     <div class="nav-links">
-      <a href="/about/" class:list={['nav-link', { active: active === 'about' }]} aria-current={active === 'about' ? 'page' : undefined}>עליי</a>
+      <a href={`${pre}/about/`} class:list={['nav-link', { active: active === 'about' }]} aria-current={active === 'about' ? 'page' : undefined}>{t.about}</a>
       {menus.map((m) => (
         <div class="dd" data-dd>
           <button type="button" class:list={['nav-link', 'dd-toggle', { active: active === m.key }]} aria-expanded="false" aria-haspopup="true">
@@ -47,8 +64,9 @@ const contactHref = active === 'services' ? '#contact' : '/#contact';
           </div>
         </div>
       ))}
-      <a href="/services/" class:list={['nav-link', { active: active === 'services' }]} aria-current={active === 'services' ? 'page' : undefined}>ייעוץ וליווי אקולוגי</a>
-      <a href={contactHref} class="nav-cta">לשיחת היכרות</a>
+      <a href={`${pre}/services/`} class:list={['nav-link', { active: active === 'services' }]} aria-current={active === 'services' ? 'page' : undefined}>{t.services}</a>
+      <a href={contactHref} class="nav-cta">{t.cta}</a>
+      <a href={otherPath} class="lang-switch" lang={t.switchLang} hreflang={t.switchLang} title={t.switchTitle}>{t.switchLabel}</a>
     </div>
   </nav>
 </header>

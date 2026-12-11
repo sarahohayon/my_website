@@ -1,11 +1,14 @@
 ---
+interface Props { lang?: 'he' | 'en' }
+const { lang = 'he' } = Astro.props;
 const year = new Date().getFullYear();
+const phone = lang === 'en' ? '+972-54-8116376' : '054-8116376';
 ---
 <footer class="site-footer">
   <div>
-    <span>© {year} ד״ר שרה אוחיון</span>
+    <span>© {year} {lang === 'en' ? 'Dr. Sarah Ohayon' : 'ד״ר שרה אוחיון'}</span>
     <span>
-      <a href="tel:+972548116376" dir="ltr">054-8116376</a> ·
+      <a href="tel:+972548116376" dir="ltr">{phone}</a> ·
       <a href="mailto:saraorca@gmail.com">saraorca@gmail.com</a>
     </span>
   </div>
